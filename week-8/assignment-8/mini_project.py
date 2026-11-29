@@ -8,7 +8,7 @@ clean_data = []
 skipped_rows = []
 rows_attempted = 0
 
-$ try/except block to prevent crashing due to FileNotFound
+# try/except block to prevent crashing due to FileNotFound
 
 try:
     with open(file_path, "r", newline="") as file:
