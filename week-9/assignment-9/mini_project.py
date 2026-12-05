@@ -1,11 +1,19 @@
 # mini_project
 
 import requests
+import os 
 
 # Fetch countries from the API
 
 url = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
-headers = {"Authorization":"Bearer rc_live_879821d6a8f7431c967e055d04f2cf6c"}
+
+# Get API key from environment variable
+api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
+
+
+headers = {
+    "Authorization": f"Bearer {api_key}"
+}
 try:
     response = requests.get(url,headers = headers)
     response.raise_for_status()
@@ -79,7 +87,7 @@ while True:
                 found = True
 
         if not found:
-            print("No countries found.")
+            print("Country not found.")
 
 
 # OPTION 2: Filter by region
