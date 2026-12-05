@@ -1,7 +1,8 @@
+
 # mini_project
 
 import requests
-import os 
+import os
 
 # Fetch countries from the API
 
@@ -10,12 +11,15 @@ url = "https://api.restcountries.com/countries/v5?response_fields=names.common,c
 # Get API key from environment variable
 api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
+if not api_key:
+    raise ValueError("RESTCOUNTRIES_API_KEY environment variable is not set.")
 
 headers = {
     "Authorization": f"Bearer {api_key}"
 }
+
 try:
-    response = requests.get(url,headers = headers)
+    response = requests.get(url, headers=headers)
     response.raise_for_status()
 
     data = response.json()
@@ -26,18 +30,20 @@ try:
     # Go through each country in the API response
     for item in data["data"]["objects"]:
 
+        # Extract the capital name from the capitals list
+        capitals = item.get("capitals", [])
+
+        if capitals and isinstance(capitals, list):
+            capital = capitals[0].get("name", "N/A")
+        else:
+            capital = "N/A"
+
         country = {
             "name": item["names"]["common"],
-            "capital": item.get("capitals", ["N/A"]),
+            "capital": capital,
             "region": item.get("region", "N/A"),
             "population": item.get("population", 0)
         }
-
-        # Some capitals are returned as lists
-        if country["capital"] == []:
-            country["capital"] = "N/A"
-        elif isinstance(country["capital"], list):
-            country["capital"] = country["capital"][0]
 
         countries.append(country)
 
@@ -50,9 +56,7 @@ except (KeyError, ValueError) as e:
     exit()
 
 
-#
-#Display the menu
-
+# Display the menu
 
 while True:
 
@@ -63,9 +67,8 @@ while True:
 
     choice = input("Choose an option (1-3): ")
 
-    
-# OPTION 1: Search by country name
-    
+
+    # OPTION 1: Search by country name
 
     if choice == "1":
 
@@ -90,8 +93,7 @@ while True:
             print("Country not found.")
 
 
-# OPTION 2: Filter by region
-
+    # OPTION 2: Filter by region
 
     elif choice == "2":
 
@@ -105,9 +107,13 @@ while True:
             if country["region"].lower() == region_name:
                 filtered_countries.append(country)
 
+        # Define a function to get population
+        def get_population(country):
+            return country["population"]
+
         # Sort countries by population (largest first)
         filtered_countries.sort(
-            key=lambda country: country["population"],
+            key=get_population,
             reverse=True
         )
 
@@ -125,7 +131,7 @@ while True:
             print("No countries found in that region.")
 
 
- # OPTION 3: Quit
+    # OPTION 3: Quit
 
     elif choice == "3":
 
