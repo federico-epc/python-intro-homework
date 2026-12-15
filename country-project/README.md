@@ -76,3 +76,10 @@ The chart includes descriptive axis labels, a title, and population values expre
 The visualization is automatically generated when Country Explorer successfully retrieves country data and is saved as:
 
 `top_10_populated_countries.png`
+
+`top_10_populated_countries.png`
+
+## Video Demo
+
+Demo video: (https://youtu.be/48Dfvko1dtY)
+
